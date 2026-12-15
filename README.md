@@ -41,6 +41,11 @@ data from the page, and **Choose another sheet** appears when `js/config.js` doe
 
 To use a file instead, choose **open a workbook file** on the start page, or drop the file on the page.
 
+Each page keeps its dates, filters and clicked selections while you move between pages, with the menu
+or with Back and Forward. Reloading the page or using **Refresh** starts every page over with no dates.
+The filters live only in that browser tab, so anyone else viewing the dashboard at the same time sees
+only their own.
+
 The page works like the Power BI one:
 
 - Like every page, it opens with no dates and says "Select a date to see data". Pick a start or an
@@ -52,7 +57,7 @@ The page works like the Power BI one:
   Esc or use **Clear** to undo.
 - **Details** lists the pick-ups behind the current view. Without a selected point it lists the whole
   date range. The table sorts by any column and downloads as CSV.
-- The address bar keeps the filters, so a bookmark reopens the same view.
+- The address bar keeps the filters, so a link or bookmark made from it opens the same view.
 
 The **Drivers** page has its own date range, with the same choices. It shows the cash each driver
 handed out, the total paid to drivers, and those payouts by driver, by category (Schedule, Commission,

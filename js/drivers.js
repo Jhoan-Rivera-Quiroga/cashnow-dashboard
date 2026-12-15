@@ -285,7 +285,7 @@
   // v: 'drivers' for the charts, 'details' for the payout lines.
   function show(params, v) {
     view = v;
-    applyParams(params);
+    if (params) applyParams(params);
     if (v === 'details') {
       renderDetails();
     } else {

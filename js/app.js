@@ -33,6 +33,11 @@
   // { name, source: 'google' | 'file', sheets, pickups, then payouts, mail, electronics, cancelled and calls
   // (each null when its sheet is missing or unreadable) with payoutsProblem, mailProblem, … (why), loadedAt }
   let book = null;
+  // The filters in the address count once, when a link opens the dashboard. After that each page
+  // keeps what was picked on it, wherever the menu, Back or Forward lead, until the page is reloaded,
+  // which starts every page over. They live only in this browser tab: nobody else sees them.
+  let fromLink = true;
+  const pathOf = () => location.hash.replace(/^#\/?/, '').split('?')[0];
 
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
@@ -47,7 +52,8 @@
     }
   }
 
-  // #/<page>?... or #/<page>/details?... (see PATHS); the query holds the page's filters.
+  // #/<page>?... or #/<page>/details?... (see PATHS); the query holds the page's filters, which the
+  // page is given only on the first visit after a link opened the dashboard (null after that).
   function route() {
     if (!book) {
       showView('welcome');
@@ -56,7 +62,15 @@
     const [path, query] = location.hash.replace(/^#\/?/, '').split('?');
     const target = PATHS[path] || PATHS.pickups;
     showView(target.section, target.menu);
-    target.show(new URLSearchParams(query || ''));
+    target.show(fromLink ? new URLSearchParams(query || '') : null);
+    fromLink = false;
+  }
+
+  // Leaves the filters out of the address, and goes from a Details table back to its page.
+  function startOver() {
+    const path = pathOf();
+    if (!PATHS[path]) return; // useBook() sends any other address to Pick Ups
+    try { history.replaceState(null, '', '#/' + path.split('/')[0]); } catch (e) { /* some browsers refuse this on file:// pages */ }
   }
 
   function busy(text) {
@@ -85,6 +99,7 @@
   }
 
   function useBook(loaded) {
+    const again = book !== null; // Refresh, or another sheet or file: every page starts over
     book = Object.assign(loaded, { loadedAt: new Date() });
     CN.pickups.load(book.pickups);
     CN.drivers.load(book);
@@ -97,7 +112,8 @@
     CN.calls.load(book);
     clearErrors();
     renderStatus();
-    if (!PATHS[location.hash.replace(/^#\/?/, '').split('?')[0]]) history.replaceState(null, '', '#/pickups');
+    if (!PATHS[pathOf()]) history.replaceState(null, '', '#/pickups');
+    else if (again) startOver();
     route();
   }
 
@@ -284,6 +300,11 @@
       $('load-error').hidden = false;
       $('open-file').disabled = true;
       return;
+    }
+    // Reloading the page starts over, whatever filters the address still holds.
+    if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') {
+      fromLink = false;
+      startOver();
     }
     CN.pickups.init();
     CN.drivers.init();

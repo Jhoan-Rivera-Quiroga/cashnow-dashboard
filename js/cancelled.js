@@ -250,7 +250,7 @@
 
   function show(params) {
     if (!C) return;
-    applyParams(params);
+    if (params) applyParams(params);
     ensureCharts();
     render();
   }

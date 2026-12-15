@@ -233,7 +233,7 @@
 
   // v: 'demographics' for the charts, 'pickups' or 'mail' for the rows behind a half.
   function show(params, v) {
-    applyParams(params);
+    if (params) applyParams(params);
     if (v === 'pickups') details(HALVES.pickups);
     else if (v === 'mail') details(HALVES.mail);
     else {

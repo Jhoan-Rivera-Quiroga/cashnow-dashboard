@@ -246,7 +246,7 @@
 
   function show(params) {
     if (!K) return;
-    applyParams(params);
+    if (params) applyParams(params);
     ensureCharts();
     render();
     Object.values(charts).forEach(c => c.resize());

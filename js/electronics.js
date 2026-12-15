@@ -159,7 +159,7 @@
 
   function show(params) {
     if (!E) return;
-    applyParams(params);
+    if (params) applyParams(params);
     ensureChart();
     render();
   }

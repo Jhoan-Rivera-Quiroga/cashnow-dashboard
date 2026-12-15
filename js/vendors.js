@@ -151,7 +151,7 @@
 
   // v: 'vendors' for the charts, 'details' for the order lines behind them.
   function show(params, v) {
-    if (M) applyParams(params);
+    if (M && params) applyParams(params);
     if (v === 'details') {
       details();
     } else if (M) {

@@ -261,7 +261,7 @@
 
   // v: 'mail' for the charts, 'details' for the order lines behind them.
   function show(params, v) {
-    if (M) applyParams(params);
+    if (M && params) applyParams(params);
     if (v === 'details') {
       detail(M ? mailDetail() : {});
     } else if (M) {

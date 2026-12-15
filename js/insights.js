@@ -168,7 +168,7 @@
 
   // v: 'insights' for the charts, 'details' for the pick-ups behind them.
   function show(params, v) {
-    applyParams(params);
+    if (params) applyParams(params);
     if (v === 'details') {
       details();
     } else {

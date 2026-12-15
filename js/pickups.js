@@ -332,7 +332,7 @@
   }
 
   function show(v, params) {
-    applyParams(params);
+    if (params) applyParams(params);
     syncStateChecks();
     if (v === 'details') {
       detail(pickupsDetail());
